@@ -12,13 +12,13 @@ National Engineering School of Monastir (ENIM) – 2026
 
 ---
 
-## 🎯 Project Objective
+##  Project Objective
 
 The objective of this project is to develop a smart wearable glove capable of recognizing predefined sign language gestures and translating them into written words.
 
 The system combines flexible sensors, inertial measurement, embedded electronics, wireless communication, and machine learning to provide a practical communication solution.
 
-## ⚙️ How It Works
+##  How It Works
 
 The glove collects finger movements and hand orientation through five flex sensors and an IMU connected to an ESP32.
 
@@ -28,7 +28,7 @@ The acquired data is transmitted via Bluetooth Low Energy (BLE) to the LiveSign 
 
 Flex Sensors + IMU → ESP32 → BLE → LiveSign App → AI Gesture Recognition → Recognized Word → OLED Display
 
-## 🧰 Hardware Components
+##  Hardware Components
 
 | Component | Function |
 |---|---|
@@ -100,7 +100,7 @@ The completed prototype integrates the wearable glove, custom electronics, senso
 
 ---
 
-## 🤖 Machine Learning Development
+##  Machine Learning Development
 
 A machine learning approach based on the Random Forest classifier was developed for gesture recognition.
 
@@ -150,7 +150,7 @@ The model achieved strong classification performance across the 20 gesture class
 | Model Optimization | GridSearchCV, Random Forest |
 | Data Processing | StandardScaler |
 
-## 🚀 Possible Improvements
+##  Possible Improvements
 
 - Expand the vocabulary with additional gestures.
 - Improve recognition of visually similar gestures.
@@ -159,7 +159,7 @@ The model achieved strong classification performance across the 20 gesture class
 - Extend mobile application functionality.
 - Explore text-to-speech integration.
 
-## 🔒 Project Confidentiality
+##  Project Confidentiality
 
 The source code, electronic schematics, and original datasets are not publicly available due to project confidentiality requirements.
 
@@ -167,7 +167,7 @@ This repository presents the project concept, hardware development process, prot
 
 ---
 
-## 👤 Author
+##  Author
 
 **Mohamed Aziz Hamdi**  
 Electrical Engineering Graduate – National Engineering School of Monastir (ENIM), Tunisia – 2026
