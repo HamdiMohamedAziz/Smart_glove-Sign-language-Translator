@@ -43,6 +43,7 @@ Flex Sensors + IMU → ESP32 → BLE → LiveSign App → AI Gesture Recognition
 
 ---
 
+
 ## 🛠️ Hardware Development
 
 ### 1. PCB Design – KiCad
@@ -52,7 +53,7 @@ A custom two-layer PCB was designed using KiCad to integrate the ESP32, sensor c
 **PCB Layout:**
 
 <p align="center">
-  <img src="pcb_layout.png" alt="PCB Layout" width="85%">
+  <img src="pcb_layout.png" alt="PCB Layout in KiCad" width="85%">
 </p>
 
 **3D PCB Visualization:**
@@ -62,43 +63,51 @@ A custom two-layer PCB was designed using KiCad to integrate the ESP32, sensor c
   <img src="pcb_3d_Back.png" alt="PCB Back 3D View" width="45%">
 </p>
 
-### 2. PCB Manufacturing – LPKF ProtoMat S104
+### 2. PCB Manufacturing Preparation – LPKF CircuitPro
 
-The PCB was manufactured using an LPKF ProtoMat S104 milling machine. CircuitPro was used to prepare and execute the PCB milling process.
+After completing the PCB design, the manufacturing files were prepared using LPKF CircuitPro.
 
-**PCB Milling Machine:**
+**PCB Milling Setup:**
 
 <p align="center">
-  <img src="milling.jpg" alt="LPKF ProtoMat S104" width="75%">
+  <img src="circuitpro_milling_setup.png" alt="PCB milling setup in LPKF CircuitPro" width="80%">
 </p>
 
-**CircuitPro Software:**
+**PCB Milling Toolpaths:**
 
 <p align="center">
-  <img src="circuitpro.jpg" alt="CircuitPro PCB Manufacturing" width="75%">
+  <img src="pcb_milling_toolpaths.jpg" alt="PCB copper traces and milling toolpaths" width="80%">
 </p>
 
-### 3. Fabricated PCB
+### 3. PCB Fabrication – LPKF ProtoMat S104
 
-The milling process produced the physical two-layer PCB.
+The PCB was fabricated using an LPKF ProtoMat S104 milling machine.
 
 <p align="center">
-  <img src="pcb_milled.png" alt="Fabricated PCB" width="75%">
+  <img src="milling.jpg" alt="LPKF ProtoMat S104 PCB milling machine" width="75%">
+</p>
+
+**Fabricated PCB:**
+
+<p align="center">
+  <img src="pcb_milled.png" alt="Fabricated two-layer PCB" width="80%">
 </p>
 
 ### 4. PCB Assembly and Integration
 
-Electronic components were assembled and integrated with the glove sensors and power supply.
+The electronic components were assembled and integrated with the glove sensors, microcontroller, and power supply.
+
+<p align="center">
+  <img src="circuitpro.jpg" alt="PCB assembly and integration" width="75%">
+</p>
 
 ### 5. Final Prototype
 
 The completed prototype integrates the wearable glove, custom electronics, sensors, and display.
 
 <p align="center">
-  <img src="SmartGlove_final_prototype.png" alt="Final SmartGlove Prototype" width="80%">
+  <img src="SmartGlove_final_prototype.png" alt="SmartGlove Final Prototype" width="80%">
 </p>
-
----
 
 ## 🤖 Machine Learning Development
 
