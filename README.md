@@ -131,7 +131,7 @@ A machine learning approach based on the Random Forest classifier was developed 
 ### Confusion Matrix
 
 <p align="center">
-  <img src="wqa.jpg" alt="Gesture Recognition Confusion Matrix" width="85%">
+  <img src="Confusion Matrix.png" alt="Gesture Recognition Confusion Matrix" width="85%">
 </p>
 
 The model achieved strong classification performance across the 20 gesture classes. Three test samples were misclassified, involving confusion between the "father" and "need" gestures.
