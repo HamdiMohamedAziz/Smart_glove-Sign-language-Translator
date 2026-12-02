@@ -17,7 +17,7 @@ The objective of this project is to develop a smart wearable glove capable of re
 
 The system combines flex sensors, inertial measurement, embedded electronics, Bluetooth Low Energy communication, and machine learning to provide a practical communication solution.
 
-## ⚙️ How It Works
+##  How It Works
 
 The glove captures finger bending and hand orientation/motion using five flex sensors and a GY-85 IMU connected to an ESP32.
 
@@ -37,7 +37,7 @@ App message → BLE → ESP32 → OLED Display
 
 The app displays the recognized word in real time, builds a phrase word by word, and lets the user send a written message to the glove's OLED display.
 
-## 🧰 Hardware Components
+##  Hardware Components
 
 | Component | Function |
 |---|---|
@@ -52,7 +52,7 @@ The app displays the recognized word in real time, builds a phrase word by word,
 
 ---
 
-## 🛠️ Hardware Development
+##  Hardware Development
 
 ### 1. PCB Design – KiCad
 
@@ -121,7 +121,7 @@ The components were soldered on the PCB and integrated with the glove sensors, m
   <img src="SmartGlove_final_prototype.png" alt="SmartGlove prototype: closed enclosure (left) and open enclosure showing the electronics (right)" width="80%">
 </p>
 
-## 🤖 Machine Learning Development
+##  Machine Learning Development
 
 A Random Forest classifier was developed for gesture recognition.
 
@@ -165,7 +165,7 @@ The model performs strongly across all 20 classes. The most frequent error is th
 
 ---
 
-## 💻 Software and Development Tools
+##  Software and Development Tools
 
 | Category | Technologies |
 |---|---|
@@ -178,7 +178,7 @@ The model performs strongly across all 20 classes. The most frequent error is th
 | Model Optimization | GridSearchCV, Random Forest |
 | Data Processing | StandardScaler |
 
-## 🚀 Possible Improvements
+##  Possible Improvements
 
 - Expand the vocabulary with additional gestures.
 - Improve recognition of visually similar gestures (e.g., "father" / "mother").
@@ -187,7 +187,7 @@ The model performs strongly across all 20 classes. The most frequent error is th
 - Extend mobile application functionality.
 - Extend text-to-speech integration.
 
-## 🔒 Project Confidentiality
+##  Project Confidentiality
 
 The source code, electronic schematics, and original datasets are not publicly available due to project confidentiality requirements.
 
@@ -195,7 +195,7 @@ This repository presents the project concept, hardware development process, prot
 
 ---
 
-## 👤 Author
+##  Author
 
 **Mohamed Aziz Hamdi**
 Electrical Engineering Graduate – National Engineering School of Monastir (ENIM), Tunisia – 2026
