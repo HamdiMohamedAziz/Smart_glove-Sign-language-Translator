@@ -1,9 +1,8 @@
-
 # 🧤 SmartGlove – Intelligent Sign Language Translation Glove
 
-An embedded wearable system designed to facilitate communication between deaf and hard-of-hearing people and non-signers by recognizing hand gestures and translating them into text.
+An embedded wearable system that helps deaf and hard-of-hearing people communicate with non-signers by recognizing hand gestures and translating them into text.
 
-**Final Year Engineering Project (PFE)**  
+**Final Year Engineering Project (PFE – Projet de Fin d'Études)**
 National Engineering School of Monastir (ENIM) – 2026
 
 <p align="center">
@@ -16,116 +15,134 @@ National Engineering School of Monastir (ENIM) – 2026
 
 The objective of this project is to develop a smart wearable glove capable of recognizing predefined sign language gestures and translating them into written words.
 
-The system combines flexible sensors, inertial measurement, embedded electronics, wireless communication, and machine learning to provide a practical communication solution.
+The system combines flex sensors, inertial measurement, embedded electronics, Bluetooth Low Energy communication, and machine learning to provide a practical communication solution.
 
 ## ⚙️ How It Works
 
-The glove collects finger movements and hand orientation through five flex sensors and an IMU connected to an ESP32.
+The glove captures finger bending and hand orientation/motion using five flex sensors and a GY-85 IMU connected to an ESP32.
 
-The acquired data is transmitted via Bluetooth Low Energy (BLE) to the LiveSign mobile application, where an AI model recognizes the performed gesture. The recognized word can then be displayed on the glove's OLED screen.
+The sensor data is transmitted via Bluetooth Low Energy (BLE) to the **LiveSign** mobile application, where a machine learning model recognizes the performed gesture. Recognized words are displayed in the app and can be chained into a phrase. In the other direction, a message typed or dictated in the app can be sent back to the glove's OLED screen, so the non-signer can reply.
 
 **System workflow:**
 
-Flex Sensors + IMU → ESP32 → BLE → LiveSign App → AI Gesture Recognition → Recognized Word → OLED Display
+Flex Sensors + IMU → ESP32 → BLE → LiveSign App → AI Gesture Recognition → Recognized Word / Phrase
+
+App message → BLE → ESP32 → OLED Display
+
+### LiveSign Mobile Application
+
+<p align="center">
+  <img src="livesign_recognized_gesture.jpg" alt="LiveSign app showing the recognized gesture 'need' and the built phrase" width="30%">
+</p>
+
+The app displays the recognized word in real time, builds a phrase word by word, and lets the user send a written message to the glove's OLED display.
 
 ## 🧰 Hardware Components
 
 | Component | Function |
 |---|---|
-| ESP32 DevKit V1 | Main microcontroller and sensor acquisition |
+| ESP32 DevKit V1 | Main microcontroller, sensor acquisition, and BLE communication |
 | 5 × Flex Sensors | Measure finger bending |
-| GY-85 IMU | Measure hand orientation and motion |
-| OLED Display (128×64) | Display recognized words |
+| GY-85 IMU | Measure hand orientation and motion (I²C) |
+| OLED Display (128×64) | Display messages sent from the app |
 | MT3608 Boost Converter | Boost battery voltage to 5 V |
 | Li-ion Battery | Portable power supply |
 | Custom PCB | Electronic integration |
-| 3D-Printed Enclosure | Protects wrist-mounted electronics |
+| 3D-Printed Enclosure | Protects the electronics mounted on the back of the hand |
 
 ---
-
 
 ## 🛠️ Hardware Development
 
 ### 1. PCB Design – KiCad
 
-A custom two-layer PCB was designed using KiCad to integrate the ESP32, sensor connections, power supply, and display interface.
+A custom two-layer PCB was designed in KiCad to integrate the ESP32, flex-sensor connections (with their resistors), IMU connector, boost converter, power input, and display interface.
 
 **PCB Layout:**
 
 <p align="center">
-  <img src="pcb_layout.png" alt="PCB Layout in KiCad" width="85%">
+  <img src="pcb_layout.png" alt="PCB Layout in KiCad" width="70%">
 </p>
 
-**3D PCB Visualization:**
+**3D PCB Visualization (front and back):**
 
 <p align="center">
-  <img src="pcb_3d_Front.png" alt="PCB Front 3D View" width="45%">
-  <img src="pcb_3d_Back.png" alt="PCB Back 3D View" width="45%">
+  <img src="pcb_3d_Front.png" alt="PCB Front 3D View" width="40%">
+  <img src="pcb_3d_Back.png" alt="PCB Back 3D View" width="40%">
 </p>
 
-### 2. PCB Manufacturing Preparation – LPKF CircuitPro
+### 2. Manufacturing Files – Gerber Export
 
-After completing the PCB design, the manufacturing files were prepared using LPKF CircuitPro.
-
-**PCB Milling Setup:**
+The following files were exported from KiCad: front copper (`F_Cu.gbr`), back copper (`B_Cu.gbr`), drill file (`.drl`), and board outline (`Edge_Cuts.gbr`).
 
 <p align="center">
-  <img src="circuitpro_milling_setup.png" alt="PCB milling setup in LPKF CircuitPro" width="80%">
+  <img src="Gerber%20Files.png" alt="Gerber and drill files exported from KiCad" width="80%">
 </p>
 
-**PCB Milling Toolpaths:**
+### 3. PCB Manufacturing Preparation – LPKF CircuitPro
+
+The Gerber and drill files were imported into LPKF CircuitPro to define the board outline, drilling, and isolation milling toolpaths.
+
+**PCB milling setup:**
 
 <p align="center">
-  <img src="pcb_milling_toolpaths.jpg" alt="PCB copper traces and milling toolpaths" width="80%">
+  <img src="PCB%20milling%20setup%20in%20LPKF%20CircuitPro.png" alt="PCB milling setup in LPKF CircuitPro" width="80%">
 </p>
 
-### 3. PCB Fabrication – LPKF ProtoMat S104
-
-The PCB was fabricated using an LPKF ProtoMat S104 milling machine.
+**Isolation milling monitoring:**
 
 <p align="center">
-  <img src="milling.jpg" alt="LPKF ProtoMat S104 PCB milling machine" width="75%">
+  <img src="circuitpro_isolation_milling_monitoring.jpg" alt="Isolation milling toolpaths monitored in CircuitPro" width="45%">
 </p>
 
-**Fabricated PCB:**
+### 4. PCB Fabrication – LPKF ProtoMat S104
+
+The PCB was fabricated using an LPKF ProtoMat S104 milling machine controlled from CircuitPro.
+
+<p align="center">
+  <img src="circuitpro.jpg" alt="LPKF ProtoMat S104 with its control computer" width="75%">
+</p>
+
+<p align="center">
+  <img src="milling.jpg" alt="Board being milled on the ProtoMat S104" width="75%">
+</p>
+
+**Fabricated PCB (top and bottom layers):**
 
 <p align="center">
   <img src="pcb_milled.png" alt="Fabricated two-layer PCB" width="80%">
 </p>
 
-### 4. PCB Assembly and Integration
+### 5. Assembly and Final Prototype
 
-The electronic components were assembled and integrated with the glove sensors, microcontroller, and power supply.
-
-<p align="center">
-  <img src="circuitpro.jpg" alt="PCB assembly and integration" width="75%">
-</p>
-
-### 5. Final Prototype
-
-The completed prototype integrates the wearable glove, custom electronics, sensors, and display.
+The components were soldered on the PCB and integrated with the glove sensors, microcontroller, and power supply inside a 3D-printed enclosure.
 
 <p align="center">
-  <img src="SmartGlove_final_prototype.png" alt="SmartGlove Final Prototype" width="80%">
+  <img src="SmartGlove_final_prototype.png" alt="SmartGlove prototype: closed enclosure (left) and open enclosure showing the electronics (right)" width="80%">
 </p>
 
 ## 🤖 Machine Learning Development
 
-A machine learning approach based on the Random Forest classifier was developed for gesture recognition.
+A Random Forest classifier was developed for gesture recognition.
 
 ### Dataset
 
-- **Vocabulary:** 20 predefined gesture classes.
-- **Acquisition:** Approximately 50 trials per word.
-- **Features:** Measurements collected from five flex sensors and the GY-85 IMU.
+- **Vocabulary:** 20 gesture classes: *I, always, bad, deaf, don't like, drink, eat, father, fine, hi, like, mother, need, no, please, see, thank you, tomorrow, yes, you*.
+- **Size:** about 160–177 samples per class (roughly 3,330 samples in total), a well-balanced dataset.
+- **Features:** measurements from the five flex sensors and the GY-85 IMU.
 - **Data processing:** Pandas and StandardScaler.
+- **Split:** 666 samples held out for testing.
+
+<p align="center">
+  <img src="number%20of%20samples%20per%20class%201.png" alt="Number of samples per gesture class" width="60%">
+</p>
 
 ### Model Training
 
 - **Algorithm:** Random Forest Classifier.
 - **Optimization:** GridSearchCV.
 - **Hyperparameter search:** 144 parameter combinations.
-- **Cross-validation:** 5-fold cross-validation.
+- **Cross-validation:** 5-fold.
 
 ### Model Evaluation
 
@@ -135,15 +152,16 @@ A machine learning approach based on the Random Forest classifier was developed 
 | Test samples | 666 |
 | Cross-validation accuracy | 97.97% |
 | Test accuracy | **98.35%** |
-| Perfectly classified classes | 17 / 20 |
+| Correctly classified test samples | 655 / 666 |
+| Classes with no misclassified sample | 14 / 20 |
 
 ### Confusion Matrix
 
 <p align="center">
-  <img src="wqa.jpg" alt="Gesture Recognition Confusion Matrix" width="85%">
+  <img src="Confusion%20Matrix.png" alt="Gesture Recognition Confusion Matrix" width="85%">
 </p>
 
-The model achieved strong classification performance across the 20 gesture classes. Three test samples were misclassified, involving confusion between the "father" and "need" gestures.
+The model performs strongly across all 20 classes. The most frequent error is the "father" gesture being predicted as "mother" (3 samples). The remaining errors are isolated single-sample confusions (for example "deaf" → "always", "don't like" → "bad"/"eat", "drink" → "eat", "fine" → "father", "need" → "yes").
 
 ---
 
@@ -152,8 +170,9 @@ The model achieved strong classification performance across the 20 gesture class
 | Category | Technologies |
 |---|---|
 | Embedded Development | ESP32, Arduino IDE, C++ |
+| Mobile Application | LiveSign (BLE) |
 | PCB Design | KiCad |
-| PCB Manufacturing | LPKF ProtoMat S104, CircuitPro |
+| PCB Manufacturing | LPKF CircuitPro, LPKF ProtoMat S104 |
 | Communication | Bluetooth Low Energy (BLE), I²C |
 | Machine Learning | Python, Pandas, Scikit-learn |
 | Model Optimization | GridSearchCV, Random Forest |
@@ -162,11 +181,11 @@ The model achieved strong classification performance across the 20 gesture class
 ## 🚀 Possible Improvements
 
 - Expand the vocabulary with additional gestures.
-- Improve recognition of visually similar gestures.
-- Introduce continuous gesture and sentence recognition.
-- Enhance real-time performance.
+- Improve recognition of visually similar gestures (e.g., "father" / "mother").
+- Move from word-by-word to continuous gesture and sentence recognition.
+- Improve real-time performance.
 - Extend mobile application functionality.
-- Explore text-to-speech integration.
+- Extend text-to-speech integration.
 
 ## 🔒 Project Confidentiality
 
@@ -178,7 +197,7 @@ This repository presents the project concept, hardware development process, prot
 
 ## 👤 Author
 
-**Mohamed Aziz Hamdi**  
+**Mohamed Aziz Hamdi**
 Electrical Engineering Graduate – National Engineering School of Monastir (ENIM), Tunisia – 2026
 
 - LinkedIn: [Mohamed Aziz Hamdi](https://www.linkedin.com/in/mohamed-aziz-hamdi-387398369/)
