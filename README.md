@@ -1,66 +1,65 @@
 
-## 🤖 Machine Learning Development
+## 🛠️ Hardware Development
 
-A machine learning approach based on the Random Forest classifier was developed to recognize the 20 predefined hand gestures.
+### 1. PCB Design – KiCad
 
-### 1. Gesture Dataset Distribution
+A custom two-layer PCB was designed using KiCad to integrate the ESP32, sensor connections, power supply, and display interface.
 
-The dataset was collected by recording sensor measurements corresponding to different hand gestures using five flex sensors and the GY-85 IMU.
-
-- **Vocabulary:** 20 gesture classes.
-- **Data acquisition:** Multiple recording sessions for each gesture.
-- **Features:** Five flex sensor measurements and IMU data.
-- **Data processing:** Pandas and StandardScaler.
-
-**Number of Samples per Gesture Class:**
+**PCB Layout:**
 
 <p align="center">
-  <img src="gesture_dataset_distribution.png"
-       alt="Number of Samples per Gesture Class"
-       width="90%">
+  <img src="pcb_layout.png" alt="PCB Layout in KiCad" width="85%">
 </p>
 
-### 2. Model Training
-
-- **Algorithm:** Random Forest Classifier.
-- **Optimization:** GridSearchCV.
-- **Hyperparameter search:** 144 parameter combinations.
-- **Cross-validation:** 5-fold cross-validation.
-
-### 3. Model Evaluation
-
-The trained model was evaluated using a separate test dataset.
-
-| Metric | Result |
-|---|---:|
-| Gesture classes | 20 |
-| Test samples | 666 |
-| Cross-validation accuracy | 97.97% |
-| Test accuracy | **98.35%** |
-| Perfectly classified classes | 17 / 20 |
-
-**Confusion Matrix:**
+**3D PCB Visualization:**
 
 <p align="center">
-  <img src="wqa.jpg"
-       alt="Random Forest Confusion Matrix"
-       width="85%">
+  <img src="pcb_3d_Front.png" alt="PCB Front 3D View" width="45%">
+  <img src="pcb_3d_Back.png" alt="PCB Back 3D View" width="45%">
 </p>
 
-The model achieved strong classification performance. The main observed confusion involved the "father" and "need" gestures.
+### 2. PCB Manufacturing Preparation – LPKF CircuitPro
 
----
+After completing the PCB design, the manufacturing files were prepared using LPKF CircuitPro.
 
-## 📱 Mobile Application – Real-Time Gesture Recognition
-
-The LiveSign mobile application communicates with the smart glove through Bluetooth Low Energy (BLE) and displays the recognized gestures.
-
-**Real-Time Gesture Recognition:**
+**PCB Milling Setup:**
 
 <p align="center">
-  <img src="livesign_recognized_gesture.png"
-       alt="LiveSign application displaying the recognized gesture need"
-       width="45%">
+  <img src="circuitpro_milling_setup.png" alt="PCB milling setup in LPKF CircuitPro" width="80%">
 </p>
 
-The application displays the recognized word "need", demonstrating the interaction between the wearable hardware and the mobile recognition interface.
+**PCB Milling Toolpaths:**
+
+<p align="center">
+  <img src="pcb_milling_toolpaths.jpg" alt="PCB copper traces and milling toolpaths" width="80%">
+</p>
+
+### 3. PCB Fabrication – LPKF ProtoMat S104
+
+The PCB was fabricated using an LPKF ProtoMat S104 milling machine.
+
+<p align="center">
+  <img src="milling.jpg" alt="LPKF ProtoMat S104 PCB milling machine" width="75%">
+</p>
+
+**Fabricated PCB:**
+
+<p align="center">
+  <img src="pcb_milled.png" alt="Fabricated two-layer PCB" width="80%">
+</p>
+
+### 4. PCB Assembly and Integration
+
+The electronic components were assembled and integrated with the glove sensors, microcontroller, and power supply.
+
+<p align="center">
+  <img src="circuitpro.jpg" alt="PCB assembly and integration" width="75%">
+</p>
+
+### 5. Final Prototype
+
+The completed prototype integrates the wearable glove, custom electronics, sensors, and display.
+
+<p align="center">
+  <img src="SmartGlove_final_prototype.png" alt="SmartGlove Final Prototype" width="80%">
+</p>
