@@ -11,7 +11,7 @@ National Engineering School of Monastir (ENIM) – 2026
 
 ---
 
-## 🎯 Project Objective
+##  Project Objective
 
 The objective of this project is to develop a smart wearable glove capable of recognizing predefined sign language gestures and translating them into written words.
 
@@ -37,18 +37,6 @@ App message → BLE → ESP32 → OLED Display
 
 The app displays the recognized word in real time, builds a phrase word by word, and lets the user send a written message to the glove's OLED display.
 
-##  Hardware Components
-
-| Component | Function |
-|---|---|
-| ESP32 DevKit V1 | Main microcontroller, sensor acquisition, and BLE communication |
-| 5 × Flex Sensors | Measure finger bending |
-| GY-85 IMU | Measure hand orientation and motion (I²C) |
-| OLED Display (128×64) | Display messages sent from the app |
-| MT3608 Boost Converter | Boost battery voltage to 5 V |
-| Li-ion Battery | Portable power supply |
-| Custom PCB | Electronic integration |
-| 3D-Printed Enclosure | Protects the electronics mounted on the back of the hand |
 
 ---
 
